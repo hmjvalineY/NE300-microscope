@@ -1,6 +1,6 @@
 /* 離線快取：安裝後沒有網路也能使用。
-   每次更新網站內容時，請把 VERSION 改一個新值，學生端就會出現「有新版本」提示。 */
-const VERSION = 'ne300-v2';
+   每次更新網站內容時，請把 VERSION 改一個新值（ne300- 開頭要保留，只改後面），學生端就會出現「有新版本」提示。 */
+const VERSION = 'ne300-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './js/vendor/three.min.js', './js/util.js', './js/state.js', './js/specimens.js', './js/orbit.js',
@@ -12,8 +12,9 @@ const ASSETS = [
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)));
 });
+// 只清掉自己的舊版本（ne300- 開頭）。同一個網域的其他教材也把離線檔存在這裡，不能一起刪
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ne300-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });
 

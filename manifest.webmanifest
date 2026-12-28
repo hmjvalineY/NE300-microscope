@@ -3,7 +3,7 @@
   "short_name": "NE300顯微鏡",
   "description": "TEKFAR NE300 複式光學顯微鏡 3D 模型與互動教學：操作、光圈、景深、水埋玻片、染色、目鏡測微器校正與測量",
   "lang": "zh-Hant",
-  "id": "./",
+  "id": "/NE300-microscope/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
